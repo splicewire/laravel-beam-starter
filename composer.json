@@ -19,6 +19,10 @@
         },
         {
             "type": "git",
+            "url": "https://github.com/splicewire/tower.git"
+        },
+        {
+            "type": "git",
             "url": "https://github.com/splicewire/laravel-beam-mcp.git"
         },
         {
@@ -177,6 +181,7 @@
         "splicewire/laravel-beam-accounts": "*",
         "splicewire/laravel-beam-sitemap": "*",
         "splicewire/laravel-beam-ux-prototype": "*",
+        "splicewire/tower": "*",
         "schemastud/laravel-frame": "*",
         "schemastud/laravel-data-schemas": "dev-main",
         "wikimedia/composer-merge-plugin": "^2.1",

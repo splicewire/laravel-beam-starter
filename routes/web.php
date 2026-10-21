@@ -18,9 +18,30 @@ Route::get('/', fn () => Inertia::render('site/home', EntryPageData::from([
     'entry' => PageEntryRef::for('home'),
 ])))->name('home');
 
+// UX-12c MR1: the packaged Tower customer shell (Settings + Workspace), mounted at /ui (tower.app.base).
+// The bare base is the central app (sign-in, tenant picker) and names no tenant; it precedes the site
+// catch-all below. tower.tenancy stays UNSET — Beam is membership-identified (central tenant_users),
+// and the base mount + customer API read no tenancy mode (TowerSpa.php:28-30, SeatedTenants.php).
+Route::towerSpa();
+
 Route::middleware(['auth', 'verified'])->group(function () {
     // The host owns auth + verified; the packaged operations each declare ux.author.
     Splicewire\Beam\Ux\Support\EditorRoutes::mount();
+
+    // UX-12c MR1: the authenticated transports the packaged customer shell consumes, under the host's own
+    // auth + verified (the middleware is the exposure). The shared SPA builds its addresses from
+    // tower.app.api_base (/api/v1) and supplies addresses, not authorization.
+    Route::prefix('api/v1')->name('api.v1.')->group(function (): void {
+        // The Fortify-session -> bearer bridge for entering the shared SPA through the incumbent door.
+        Route::splicewireAccountsSessionTokenV1();
+
+        // The customer app's only bridge-nav input. Beam's one extra seat is Theme (Settings); the
+        // standard Account/Tokens/Team are the app's own, and Workspace carries no extra Beam seat.
+        Route::towerCustomerApi(
+            settings: [['route' => 'account.theme', 'ability' => 'ux.author']],
+            workspace: [],
+        );
+    });
 
     // The authed home IS the OOTB account realm, and it is the TENANT realm's dashboard leaf. Fortify
     // redirects login here (`config/fortify.php` home => /dashboard).
