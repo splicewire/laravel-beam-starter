@@ -12,8 +12,9 @@ return [
     // host without an .env edit. BEAM_BRAND_NAME still overrides it.
     'name' => env('BEAM_BRAND_NAME', 'Beam'),
 
-    // A URL or public path to the logo. Unset → none (renderers draw the name).
-    'logo' => env('BEAM_BRAND_LOGO'),
+    // A URL or public path to the logo. The starter commits one (the packaged docs header draws it, ticket 02); it is
+    // the committed public/favicon.svg, not a new asset. BEAM_BRAND_LOGO still overrides it. Unset → none.
+    'logo' => env('BEAM_BRAND_LOGO', '/favicon.svg'),
 
     // Document title template, `:title` and `:name` placeholders. Unset → the renderer's own default.
     'title_template' => env('BEAM_BRAND_TITLE_TEMPLATE'),
