@@ -6356,7 +6356,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/schemastud/laravel-frame.git",
-                "reference": "fbd1e857f81888f3595f8f7ce6b18d3f2649d0d9"
+                "reference": "8b2409f759379f3d4502ccb46c6eddc5ca60c65c"
             },
             "require": {
                 "illuminate/contracts": "^11.0|^12.0|^13.0",
@@ -6417,7 +6417,7 @@
                 "MIT"
             ],
             "description": "The batteries-UX backend rung for schema-driven admin editors: the resource-definition registry (ResourceDefinition), the #[Widget] -> x-widget projector, #[ReadOnlyField], and a served GET /frame/manifest. Sits one level above a filter-schema controller; resolves a resource key to its whole editor wiring. Pairs with @schemastud/frame on the JS side.",
-            "time": "2026-11-13T02:50:52+00:00"
+            "time": "2026-11-22T22:10:55+00:00"
         },
         {
             "name": "schemastud/laravel-json-ns",
@@ -7975,7 +7975,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/splicewire/laravel-beam.git",
-                "reference": "5db9a89187c62997ca9b58efde80d36c8f6afcd6"
+                "reference": "bd7f388c6b6334f3c694baed3304256259992eec"
             },
             "require": {
                 "illuminate/contracts": "^11.0|^12.0|^13.0",
@@ -8003,7 +8003,8 @@
                 "spatie/laravel-package-tools": "^1.16",
                 "spatie/laravel-schemaless-attributes": "*",
                 "spatie/laravel-sluggable": "^3.5|^4.0",
-                "spatie/typescript-transformer": "^3.0"
+                "spatie/typescript-transformer": "^3.0",
+                "symfony/yaml": "^6.4|^7.0|^8.0"
             },
             "require-dev": {
                 "larastan/larastan": "^3.9",
@@ -8079,7 +8080,8 @@
                     "Splicewire\\Beam\\": "src/"
                 },
                 "files": [
-                    "src/helpers.php"
+                    "src/helpers.php",
+                    "src/Testing/flow-helper.php"
                 ]
             },
             "autoload-dev": {
@@ -8114,7 +8116,7 @@
                 "MIT"
             ],
             "description": "The schema-driven-CMS core: composes the open schema foundation (schemastud/laravel-data-schemas + schemastud/laravel-frame) and the open versioning foundation (rushing/laravel-versioning) into a schema-typed, snapshot-versioned, migrate-on-read BeamParticle. Depends DOWN on the open foundations (the ADR-0092 direction, paid→open); per ADR-0156 that now includes schemastud/laravel-frame — the agnostic resource-scaffolding rung — so beam natively implements Frame's FrameResourceHandler port (chain: splicewire/beam → schemastud/frame → schemastud/data-schemas, monotonic, no cycle). Also the runtime home of the host-hook registries (webhook / sitemap / doctor), the realm registry, and the particle resource declarations. The media arm (medialibrary + the media model traits + media table) was extracted DOWN into splicewire/laravel-beam-media (HTTP-03 / ADR-0178); base beam no longer requires medialibrary and does NOT require beam-media (no cycle). Headless = no editor SURFACE running; Frame's scaffolding may be present-but-inert. No Beam model is minted; beam is a substrate, not an instance.",
-            "time": "2026-11-18T08:21:16+00:00"
+            "time": "2026-11-22T18:35:27+00:00"
         },
         {
             "name": "splicewire/laravel-beam-accounts",
@@ -16909,6 +16911,7 @@
         "rushing/laravel-surgeon": 20,
         "schemastud/laravel-data-schema-org": 20,
         "schemastud/laravel-data-schemas": 20,
+        "schemastud/laravel-frame": 20,
         "splicewire/laravel-beam": 20,
         "splicewire/laravel-beam-dev": 20,
         "splicewire/laravel-beam-docs": 20,
