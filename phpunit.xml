@@ -18,12 +18,6 @@
             <directory>tests/Browser</directory>
         </testsuite>
     </testsuites>
-    <!-- frame-foundation 92: browser tests need Playwright and a built test entry; select the browser group to run them. -->
-    <groups>
-        <exclude>
-            <group>browser</group>
-        </exclude>
-    </groups>
     <source>
         <include>
             <directory>app</directory>

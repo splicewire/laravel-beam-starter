@@ -23,7 +23,15 @@ use function Splicewire\Beam\Testing\flow;
 
 uses(TestCase::class, RefreshDatabase::class);
 
-beforeEach(fn () => app()->register(HostContextProvider::class));
+beforeEach(function () {
+    // The page's entry is built apart from the app's (tests/Browser/host-context/vite.config.ts). A suite that has not
+    // built it skips here and says why; the run that builds it draws the page.
+    if (! is_file(public_path('build-host-context/manifest.json'))) {
+        $this->markTestSkipped('build the host-context entry first: vite build --config tests/Browser/host-context/vite.config.ts');
+    }
+
+    app()->register(HostContextProvider::class);
+});
 
 it('draws a host context widget, and the fallback where it is unbound', function (string $role) {
     $flow = flow(HostContextFlows::KEY, role: $role);
