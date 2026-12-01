@@ -92,7 +92,7 @@ it('publishes and migrates the agreements ledger into the shared store', functio
 
     $missing = array_values(array_filter(
         ['agreement_versions', 'agreement_entries', 'agreement_consent_requests'],
-        fn (string $table): bool => ! \Illuminate\Support\Facades\Schema::hasTable($table),
+        fn (string $table): bool => ! Illuminate\Support\Facades\Schema::hasTable($table),
     ));
 
     expect($missing)->toBe([], 'Agreement ledger tables were not migrated: '.implode(', ', $missing));

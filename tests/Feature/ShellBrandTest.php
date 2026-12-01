@@ -19,6 +19,7 @@ class ShellBrandTest extends TestCase
 
     /** @var array<string, array{0: bool, 1: ?string}> */
     private static array $spaceEnvironment = [];
+
     private static bool $spaceEnvironmentCaptured = false;
 
     private ?RepositoryInterface $environmentRepository = null;

@@ -13,7 +13,10 @@ type Props = { context: string; resources: string[] };
 function ResourceCards({ resource, context }: { resource: string; context: string }) {
     const manifest = useFrameInjection().manifestFor?.(resource);
     const { data } = useResourceList(resource as never, {});
-    if (!manifest || !data) return null;
+
+    if (!manifest || !data) {
+        return null;
+    }
 
     return (
         <section data-host-context-resource={resource}>
