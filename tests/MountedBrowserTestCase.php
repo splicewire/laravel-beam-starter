@@ -13,7 +13,8 @@ namespace Tests;
  * The client half of the door is fixed at build time (resources/js/beam.ts registers the register island only when
  * VITE_ACCOUNT_REGISTRATION is 'open'), so the assets these suites drive are built with the door open too. Run them
  * with `pnpm test:browser`: it builds the assets with ACCOUNT_REGISTRATION=open, runs `artisan test --testsuite=Browser`,
- * then rebuilds the host's default assets in place. ci-check and `composer test` keep excluding this suite.
+ * then rebuilds the host's default assets in place, and fails if that rebuild fails. ci-check and `composer test` keep
+ * excluding this suite.
  */
 abstract class MountedBrowserTestCase extends TestCase
 {
