@@ -16,9 +16,12 @@ use Tests\TestCase;
 | flows live in the separate HostBrowser suite (tests/Browser, bound below);
 | it is the family's maintained reference consumer.
 |
+| frame-foundation 120: the mounted suites boot MountedBrowserTestCase, which
+| opens the registration door their account flows drive (see that class).
+|
 */
 
-pest()->extend(TestCase::class)
+pest()->extend(Tests\MountedBrowserTestCase::class)
     ->use(Pest\Browser\Browsable::class)
     ->in('../vendor/splicewire/*/tests/Browser');
 
