@@ -3,7 +3,13 @@
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
          bootstrap="vendor/autoload.php"
          colors="true"
+         defaultTestSuite="Unit,Feature,Architecture"
 >
+    <!-- browser-journeys 30 (the mechanism ticket 15 amend-1 proved on the flagship): defaultTestSuite is an
+         allow-list naming every non-browser suite, so a plain `vendor/bin/pest` or `php artisan test` reaches
+         neither Browser nor HostBrowser; both drive playwright and go red on a host with no browser env.
+         Selecting a suite on the CLI (the testsuite option, naming Browser or HostBrowser) replaces this default
+         (PHPUnit Merger). A new non-browser suite must be added to this list or it will not run by default. -->
     <testsuites>
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
