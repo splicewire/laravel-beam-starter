@@ -6599,7 +6599,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/schemastud/laravel-frame.git",
-                "reference": "9bbcb30d4e32cfa73f425a6af0fc1874f7400652"
+                "reference": "3b31bc21acbea821b2869b50b0db582c31a5a77e"
             },
             "require": {
                 "illuminate/contracts": "^11.0|^12.0|^13.0",
@@ -6660,7 +6660,7 @@
                 "MIT"
             ],
             "description": "The batteries-UX backend rung for schema-driven admin editors: the resource-definition registry (ResourceDefinition), the #[Widget] -> x-widget projector, #[ReadOnlyField], and a served GET /frame/manifest. Sits one level above a filter-schema controller; resolves a resource key to its whole editor wiring. Pairs with @schemastud/frame on the JS side.",
-            "time": "2026-11-23T17:34:27+00:00"
+            "time": "2026-11-24T11:14:00+00:00"
         },
         {
             "name": "schemastud/laravel-json-ns",
@@ -8218,7 +8218,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/splicewire/laravel-beam.git",
-                "reference": "9ca88b091f8b825d36cc7689b3780495c21d34c8"
+                "reference": "6ec555d4637210a9e4dbcee85409fedf6ea35478"
             },
             "require": {
                 "illuminate/contracts": "^11.0|^12.0|^13.0",
@@ -8359,7 +8359,7 @@
                 "MIT"
             ],
             "description": "The schema-driven-CMS core: composes the open schema foundation (schemastud/laravel-data-schemas + schemastud/laravel-frame) and the open versioning foundation (rushing/laravel-versioning) into a schema-typed, snapshot-versioned, migrate-on-read BeamParticle. Depends DOWN on the open foundations (the ADR-0092 direction, paid→open); per ADR-0156 that now includes schemastud/laravel-frame — the agnostic resource-scaffolding rung — so beam natively implements Frame's FrameResourceHandler port (chain: splicewire/beam → schemastud/frame → schemastud/data-schemas, monotonic, no cycle). Also the runtime home of the host-hook registries (webhook / sitemap / doctor), the realm registry, and the particle resource declarations. The media arm (medialibrary + the media model traits + media table) was extracted DOWN into splicewire/laravel-beam-media (HTTP-03 / ADR-0178); base beam no longer requires medialibrary and does NOT require beam-media (no cycle). Headless = no editor SURFACE running; Frame's scaffolding may be present-but-inert. No Beam model is minted; beam is a substrate, not an instance.",
-            "time": "2026-11-23T19:25:33+00:00"
+            "time": "2026-12-05T17:52:39+00:00"
         },
         {
             "name": "splicewire/laravel-beam-accounts",
@@ -8367,7 +8367,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/splicewire/laravel-beam-accounts.git",
-                "reference": "bb99fda288486b55530e7597e151c579507f3871"
+                "reference": "c2009c5391d6758d00629ee858d7c97882444b02"
             },
             "require": {
                 "firebase/php-jwt": "^6.0|^7.0",
@@ -8404,7 +8404,7 @@
                 "laravel/socialite": "Install where Route::splicewireAccountsOAuth() mounts OAuth sign-in (purchase-walkthrough M10).",
                 "splicewire/laravel-beam-agreements": "Activates guest forms that embed the exact frozen agreement terms.",
                 "splicewire/laravel-beam-analytics": "Activates this package's Audience area (`analytics-audience`), which it contributes to `beam.analytics.areas` through an `afterResolving` on the registry's name with the area class named as a string — the contribution is inert without the analytics package, so nothing here requires it at runtime.",
-                "splicewire/laravel-beam-notifications": "Activates this package's `to_roles:` / `to_teams:` recipient kinds, which it registers into `beam.notifications.recipient-kinds` unconditionally — the entries are inert strings without the notify package and live with it, so nothing here probes whether it is installed."
+                "splicewire/laravel-beam-notifications": "Activates this package's `to_roles:` / `to_teams:` recipient kinds, which it registers into `beam.notifications.recipient-kinds` unless the host declared the teams estate absent (laravel-beam-tenancy wires them there, beam-facade 160) — the entries are inert strings without the notify package and live with it, so nothing here probes whether it is installed."
             },
             "default-branch": true,
             "type": "library",
@@ -8442,6 +8442,17 @@
                 "typescript-transformer": {
                     "directories": {
                         "src/Data/Pages": "Inertia page props that host controllers render (ProfilePageData, SecurityPageData, …); no particle declaration names them"
+                    }
+                },
+                "splicewire": {
+                    "test-full": {
+                        "db-env": {
+                            "BEAM_ACCOUNTS_TEST_DATABASE": "database",
+                            "BEAM_ACCOUNTS_TEST_HOST": "host",
+                            "BEAM_ACCOUNTS_TEST_PORT": "port",
+                            "BEAM_ACCOUNTS_TEST_USERNAME": "username",
+                            "BEAM_ACCOUNTS_TEST_PASSWORD": "password"
+                        }
                     }
                 }
             },
@@ -8481,7 +8492,7 @@
                 "schemastud",
                 "teams"
             ],
-            "time": "2026-11-24T01:10:19+00:00"
+            "time": "2026-12-05T17:52:39+00:00"
         },
         {
             "name": "splicewire/laravel-beam-agreements",
@@ -8581,7 +8592,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/splicewire/laravel-beam-analytics.git",
-                "reference": "ecc42fcb667701c0b897e4aa29d29ca6d98a7382"
+                "reference": "845a040287c5c359e9861012f08aac0b0f27120f"
             },
             "require": {
                 "illuminate/console": "^11.0|^12.0|^13.0",
@@ -8651,7 +8662,7 @@
                 "MIT"
             ],
             "description": "Analytics for beam hosts: the frontend tag, a declared Event Vocabulary, and the registries an Analytics section is filled from. Two Blade directives (@beamAnalyticsHead / @beamAnalyticsBody) render the markup for every configured-and-keyed provider at once and nothing when a provider is keyless, the env is disallowed, or a provider name is unknown. GTM and GA4 ship as adapters; a `splicewire:beam:analytics:doctor` command verifies directive placement and env/config coherence. A beam-tier package: it requires beam, frame and popcorn, and never beam-ux. Never reads a service-account key.",
-            "time": "2026-11-14T12:41:30+00:00"
+            "time": "2026-12-05T17:52:39+00:00"
         },
         {
             "name": "splicewire/laravel-beam-docs",
@@ -9184,7 +9195,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/splicewire/laravel-beam-ux.git",
-                "reference": "bd4f3925690d07fa67fa590a1dd4bf03341c8f36"
+                "reference": "f1f11d20362e8222580246ff176f86f2a11f0860"
             },
             "require": {
                 "illuminate/contracts": "^11.0|^12.0|^13.0",
@@ -9290,7 +9301,7 @@
                 "splicewire",
                 "ux"
             ],
-            "time": "2026-11-24T03:07:15+00:00"
+            "time": "2026-12-05T17:52:39+00:00"
         },
         {
             "name": "splicewire/laravel-beam-ux-prototype",
