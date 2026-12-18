@@ -5289,6 +5289,68 @@
             "time": "2026-11-05T11:14:18+00:00"
         },
         {
+            "name": "rushing/laravel-agreements",
+            "version": "dev-space/ag08v",
+            "dist": {
+                "type": "path",
+                "url": "../../../php/packages/rushing/laravel-agreements",
+                "reference": "64aa0ac3b43be62f0a92e58cadd56e66253e3d47"
+            },
+            "require": {
+                "illuminate/contracts": "^11.0 || ^12.0 || ^13.0",
+                "illuminate/database": "^11.0 || ^12.0 || ^13.0",
+                "illuminate/support": "^11.0 || ^12.0 || ^13.0",
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.0",
+                "orchestra/testbench": "^9.0 || ^10.0",
+                "pestphp/pest": "^3.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Rushing\\Agreements\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Rushing\\Agreements\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "pint": [
+                    "@php -d memory_limit=512M vendor/bin/pint"
+                ],
+                "test": [
+                    "@php vendor/bin/pest"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Stephen Rushing",
+                    "email": "stephenr85@gmail.com"
+                }
+            ],
+            "description": "Versioned agreements and an append-only ledger for Laravel: the mechanism half. It freezes a version of an Agreement's presented content with a SHA-256 digest, appends one immutable entry per act (grant or revoke) toward a version, and answers whether a party holds a current Assent. Kinds, keys, acts and methods are bare strings it never validates; the vocabulary, enforcement and authorization belong one tier up. The app owns the migration.",
+            "keywords": [
+                "agreements",
+                "append-only",
+                "consent",
+                "laravel",
+                "ledger",
+                "seam",
+                "terms"
+            ],
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "rushing/laravel-data-filters",
             "version": "dev-main",
             "source": {
@@ -5643,14 +5705,16 @@
         {
             "name": "rushing/laravel-permission-cascade",
             "version": "dev-main",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/stephenr85/laravel-permission-cascade.git",
-                "reference": "07090593d8820f5f5c5c9e83e14a317c1c136d56"
+            "dist": {
+                "type": "path",
+                "url": "../../../php/packages/rushing/laravel-permission-cascade",
+                "reference": "1fba94d5e8d198fb089d7145cca55153b3ae4584"
             },
             "require": {
+                "illuminate/auth": "^11.0|^12.0|^13.0",
                 "illuminate/contracts": "^11.0|^12.0|^13.0",
                 "illuminate/database": "^11.0|^12.0|^13.0",
+                "illuminate/http": "^11.0|^12.0|^13.0",
                 "illuminate/support": "^11.0|^12.0|^13.0",
                 "php": "^8.2",
                 "spatie/laravel-permission": "^6.0"
@@ -5660,7 +5724,6 @@
                 "orchestra/testbench": "^9.0|^10.0|^11.0",
                 "pestphp/pest": "^2.0|^3.0"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -5707,7 +5770,10 @@
                 "policy",
                 "spatie"
             ],
-            "time": "2026-09-25T04:31:34+00:00"
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "rushing/laravel-pipeline-registry",
@@ -7972,10 +8038,10 @@
         {
             "name": "splicewire/laravel-beam",
             "version": "dev-main",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/splicewire/laravel-beam.git",
-                "reference": "5db9a89187c62997ca9b58efde80d36c8f6afcd6"
+            "dist": {
+                "type": "path",
+                "url": "../../../php/packages/splicewire/laravel-beam",
+                "reference": "9c83de87250079f8eb7c6644cb355cc9a302ec3d"
             },
             "require": {
                 "illuminate/contracts": "^11.0|^12.0|^13.0",
@@ -8003,7 +8069,8 @@
                 "spatie/laravel-package-tools": "^1.16",
                 "spatie/laravel-schemaless-attributes": "*",
                 "spatie/laravel-sluggable": "^3.5|^4.0",
-                "spatie/typescript-transformer": "^3.0"
+                "spatie/typescript-transformer": "^3.0",
+                "symfony/yaml": "^6.4|^7.0|^8.0"
             },
             "require-dev": {
                 "larastan/larastan": "^3.9",
@@ -8020,7 +8087,6 @@
             "suggest": {
                 "spatie/laravel-typescript-transformer": "to call `BeamTypeScriptTransformerExtension` from a host's TypeScriptTransformerServiceProvider"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "package-topology": {
@@ -8114,7 +8180,10 @@
                 "MIT"
             ],
             "description": "The schema-driven-CMS core: composes the open schema foundation (schemastud/laravel-data-schemas + schemastud/laravel-frame) and the open versioning foundation (rushing/laravel-versioning) into a schema-typed, snapshot-versioned, migrate-on-read BeamParticle. Depends DOWN on the open foundations (the ADR-0092 direction, paid→open); per ADR-0156 that now includes schemastud/laravel-frame — the agnostic resource-scaffolding rung — so beam natively implements Frame's FrameResourceHandler port (chain: splicewire/beam → schemastud/frame → schemastud/data-schemas, monotonic, no cycle). Also the runtime home of the host-hook registries (webhook / sitemap / doctor), the realm registry, and the particle resource declarations. The media arm (medialibrary + the media model traits + media table) was extracted DOWN into splicewire/laravel-beam-media (HTTP-03 / ADR-0178); base beam no longer requires medialibrary and does NOT require beam-media (no cycle). Headless = no editor SURFACE running; Frame's scaffolding may be present-but-inert. No Beam model is minted; beam is a substrate, not an instance.",
-            "time": "2026-11-18T08:21:16+00:00"
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "splicewire/laravel-beam-accounts",
@@ -8234,6 +8303,96 @@
                 "teams"
             ],
             "time": "2026-11-18T04:40:35+00:00"
+        },
+        {
+            "name": "splicewire/laravel-beam-agreements",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../../php/packages/splicewire/laravel-beam-agreements",
+                "reference": "2b931b2a516ab4d58afbe0f1e0a57dfc236a9f3e"
+            },
+            "require": {
+                "illuminate/contracts": "^11.0|^12.0|^13.0",
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "php": "^8.3",
+                "rushing/laravel-agreements": "*",
+                "rushing/php-popcorn": "dev-main",
+                "spatie/laravel-package-tools": "^1.16",
+                "splicewire/laravel-beam": "*"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.0",
+                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "pestphp/pest": "^4.0",
+                "wikimedia/composer-merge-plugin": "^2.1"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.0.x-dev"
+                },
+                "laravel": {
+                    "providers": [
+                        "Splicewire\\Beam\\Agreements\\BeamAgreementsServiceProvider"
+                    ]
+                },
+                "package-topology": {
+                    "because": "an extension is a Composer Beam Extension: it registers DOWN into manifests the host's beam already binds (install steps, nav seats, particle resources), so it requires beam and nothing above it. It never requires the marketplace (an extension that dragged beam-market in could not install on the bare Beam site it exists for; see splicewire/beam-extension-demo), tower, a satellite or a tower-* package: those tiers compose extensions, never the reverse.",
+                    "mustRequire": [
+                        "splicewire/laravel-beam"
+                    ],
+                    "mustNotRequire": [
+                        "splicewire/laravel-beam-market",
+                        "splicewire/tower",
+                        "splicewire/laravel-satellite*",
+                        "splicewire/laravel-tower-*"
+                    ]
+                },
+                "merge-plugin": {
+                    "include": [
+                        "composer.local.json"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Splicewire\\Beam\\Agreements\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Splicewire\\Beam\\Agreements\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "@php vendor/bin/pest"
+                ],
+                "pint": [
+                    "@php -d memory_limit=512M vendor/bin/pint"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Stephen Rushing",
+                    "email": "stephenr85@gmail.com"
+                }
+            ],
+            "description": "Agreements for beam: a registry of the agreements a host declares, a freeze command, read-only resources for agreements and a person's own ledger entries, and an accept operation that records an Assent over HTTP. The beam seam over rushing/laravel-agreements. See AGENTS.md.",
+            "keywords": [
+                "beam",
+                "extension",
+                "laravel",
+                "splicewire"
+            ],
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "splicewire/laravel-beam-analytics",
@@ -16910,6 +17069,7 @@
         "schemastud/laravel-data-schema-org": 20,
         "schemastud/laravel-data-schemas": 20,
         "splicewire/laravel-beam": 20,
+        "splicewire/laravel-beam-agreements": 20,
         "splicewire/laravel-beam-dev": 20,
         "splicewire/laravel-beam-docs": 20,
         "splicewire/laravel-beam-mcp": 20,

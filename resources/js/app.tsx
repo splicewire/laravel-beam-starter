@@ -1,5 +1,6 @@
 import { createInertiaApp } from '@inertiajs/react';
 import { beamInertiaOptions } from '@splicewire/beam-inertia';
+import registerAgreementWidgets from '../../../../js/packages/beam/beam-agreements/dist/widgets.js';
 import type { PageModule } from '@splicewire/beam-inertia';
 import { ApiReference, configureDocs } from '@splicewire/beam-docs';
 import {
@@ -29,6 +30,7 @@ if (import.meta.env.DEV) {
 }
 
 const options = beamInertiaOptions({
+    widgets: registerAgreementWidgets,
     development: import.meta.env.DEV,
     features: authFeatures,
     fileEditorHref: () => '/account/theme',
