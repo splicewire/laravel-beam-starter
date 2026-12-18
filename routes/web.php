@@ -280,4 +280,9 @@ Route::middleware(['auth', 'verified', 'can:entitlement:os.operate'])
 // It also mounts the compiled-artifact route the page shell imports, above its own catch-all. The
 // renderer 404s uniformly on anything it cannot resolve, gate, and read — so an incumbent catch-all
 // of your own must be registered BELOW this line, or `/{any}` never sees a request again.
+// graph-operations 05 — this host ADOPTS `silos` as a graph consumer (D6: a host asks for the operations
+// with `->ops()`; the package mounts no route of its own). Mounted here, ABOVE the `beamUxSite` page
+// catch-all like every other surface above, so its four graph addresses are declared before `{path}`.
+Splicewire\Beam\Facades\Particle::mount('silos')->ops(true)->register();
+
 Route::beamUxSite('site/entry');
